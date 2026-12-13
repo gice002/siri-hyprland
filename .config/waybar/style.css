@@ -1,5 +1,5 @@
 * {
-  font-family: "Maple Mono NF CN", "JetBrainsMono Nerd Font", sans-serif;
+  font-family: "JetBrainsMono Nerd Font", sans-serif;
   font-size: 14px;
   font-weight: bold;
   margin-right: 3px;
@@ -25,14 +25,14 @@ window#waybar {
   }
 
 #clock {
-  background: linear-gradient(to bottom, #1a1a1a 70%, #333333 100%);
-  border-radius: 50px;
-  margin: -4px 0px 4px 4px;
+  /*background: linear-gradient(to bottom, #1a1a1a 70%, #333333 100%);
+  margin: 0px 0px 4px 4px;
   padding: 0 10px;
+  border-radius: 50px;
   border-top-left-radius: 0px;
   border-top-right-radius: 0px;
   border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px;
+  border-bottom-right-radius: 12px; */
 }
 
 #workspaces {
@@ -79,7 +79,7 @@ window#waybar {
 }
 
 #power-profiles-daemon.power-saver {
-  font-size: 20px;
+  font-size: 19px;
   color: #a6e3a1;
 }
 
@@ -129,7 +129,7 @@ window#waybar {
   color: #f9e2af;
 }
 
-#custom-AyDen {
+#custom-Iden {
     background-image: url('/home/notsiri/Pictures/Stickers/AyDen.png');
     background-size: contain;
     background-repeat: no-repeat;

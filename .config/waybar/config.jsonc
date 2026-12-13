@@ -1,28 +1,28 @@
 {
-    "layer": "top",
+    "layer": "bottom",
     "position": "top",
-    "exclusive": true,
+    "exclusive": false,
     "passthrough": false,
-    "height": 35,
+    "height": 0,
     "fixed-center": true,
 
     "modules-left": [
         "disk",
         "cpu",
-        "memory",
-        "backlight",
+        "memory"
+        /*"backlight",*/
     ],
 
     "modules-center": [
-        "custom/AyDen",
+        "custom/Iden",
         "clock",
         "custom/JaoJiew"
     ],
 
     "modules-right": [
+        "power-profiles-daemon",
         "network#name",
         "battery",
-        "power-profiles-daemon",
         "hyprland/language",
         "pulseaudio",
         "tray"
@@ -49,20 +49,23 @@
         "format-ethernet": "Ethernet",
         "format-disconnected": "Offline"
     },
-    "pulseaudio": { "format": "  {volume}%", "format-muted": "󰝟" },
+    "pulseaudio": { "format": "  {volume}%", "format-muted": "󰝟", "tooltip": false},
     "clock": {
+        "tooltip": false,
         "timezone": "Asia/Bangkok", 
-        "format": "  {:%H:%M:<span color='#f5c2e7'>%S</span> | %a %d <span color='#f5c2e7'>%b</span>}",
+        "format": "   {:%H:%M %a %d %b} ",
         "interval": 1
     },
     "tray": { "spacing": 8 },
     "hyprland/language": {
+        "tooltip": false,
         "format": "{}",
         "format-th": "  TH",
         "format-en": "  US"
     },
     "power-profiles-daemon": {
         "format": "{icon}",
+        "tooltip": false,
         "format-icons": { "default": " ", "performance": "󱐋", "power-saver": "☘︎" }
     },
 
@@ -78,7 +81,7 @@
         "interval": 2
     },
 
-    "custom/AyDen": {
+    "custom/Iden": {
         "format": " ",
         "tooltip": false
     },

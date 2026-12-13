@@ -1,0 +1,31 @@
+#Annoying things
+mouse_hide_wait 0.1
+enable_audio_bell no
+
+#Appearance
+background_opacity 0.85
+background_blur 0
+
+#Font
+font_family	UbuntuMono Nerd Font Mono
+bold_font   UbuntuMono Nerd Font Mono Bold
+old_font	true
+font_size	18
+
+#Cursor
+#cursor_shape block
+#cursor_shape_unfocused hollow
+#cursor_blink_interval 0
+#cursor_trail 1
+#cursor_trail_decay 0.1 0.2
+
+# Performance
+input_delay 0
+repaint_delay 2
+sync_to_monitor yes
+
+
+# BEGIN_KITTY_THEME
+# Dracula
+include current-theme.conf
+# END_KITTY_THEME

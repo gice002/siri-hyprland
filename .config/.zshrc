@@ -28,9 +28,8 @@ export PATH="/home/notsiri/.local/bin:$PATH"
 export FLYCTL_INSTALL="/home/notsiri/.fly"
 export PATH="$FLYCTL_INSTALL/bin:$PATH"
 
-PROMPT='%F{blue}%~%f %(?.%F{green}>%f.%F{red}:%f) '
 # alias
-for file in $HOME/.dotfiles/.config/alias/*.zsh(N); do
+for file in $HOME/.siri/.config/alias/*.zsh(N); do
   source "$file"
 done
 
@@ -40,3 +39,19 @@ export PATH=/home/notsiri/.opencode/bin:$PATH
 
 # NPM global bin (added by Qwen Code installer)
 export PATH="$HOME/.npm-global/bin:$PATH"
+
+
+# Enable colors and VCS (Git) info in Zsh
+autoload -Uz colors vcs_info
+colors
+zstyle ':vcs_info:*' enable git
+zstyle ':vcs_info:git:*' formats ' (%F{magenta} %b%f)'
+
+precmd() {
+  vcs_info
+}
+
+# Dracula hex palette:
+# Background: #282a36 | Cyan: #8be9fd | Purple: #bd93f9 | Pink: #ff79c6 | Red: #ff5555
+setopt PROMPT_SUBST
+PROMPT='%F{#8be9fd}%~%f${vcs_info_msg_0_} %(?.%F{#bd93f9}.%F{#ff5555})❯%f '
