@@ -1,35 +1,26 @@
 #!/bin/bash
-echo "installing siri configs.."
-sleep 2 
 
-echo "checking packages.."
+backup="$HOME/Backup-hyprland-$(date +%Y%m%d_%H%M%S)"
 
-dependencies=("hyprland" "kitty" "zsh")
+echo "Creating backup directory in home directory..."
+mkdir -p "$backup" 2>/dev/null
 
-for pkg in "${dependencies[@]}"; do
-	if command -v "$pkg" >/dev/null 2>&1; then
-		echo "$pkg is already installed"
-	else
-		echo "installing $pkg"
-		sudo pacman -S "$pkg"
-	fi
-done
+echo "Backing up your config files.."
+mv ~/.config/hypr/ "$backup" 2>/dev/null
+mv ~/.config/kitty/ "$backup" 2>/dev/null
+mv ~/.config/nvim/ "$backup" 2>/dev/null
+mv ~/.config/rofi/ "$backup" 2>/dev/null
+mv ~/.config/tmux/ "$backup" 2>/dev/null
+mv ~/.config/waybar/ "$backup" 2>/dev/null
+
+echo "Installing .siri-hyprland"
+
+echo "Creating symlinks to .config/"
+ln -sfnv ~/.siri/.config/hypr/ ~/.config/
+ln -sfnv ~/.siri/.config/kitty/ ~/.config/
+ln -sfnv ~/.siri/.config/nvim/ ~/.config/
+ln -sfnv ~/.siri/.config/rofi/ ~/.config/
+ln -sfnv ~/.siri/.config/tmux/ ~/.config/
+ln -sfnv ~/.siri/.config/waybar/ ~/.config/
 
 
-echo "creating backup directory in home directory."
-mkdir ~/.origin-dotfiles-backup 2>/dev/null
-rm -rf ~/.origin-dotfiles-backup/* 2>/dev/null
-sleep 1 
-
-echo "removing existed symlinks.."
-[ -L ~/.config/hypr ] && rm ~/.config/hypr && echo "removing hypr symlink"
-[ -L ~/.config/kitty ] && rm ~/.config/kitty && echo "removing kitty symlink"
-[ -L ~/.zshrc ] && rm ~/.zshrc && echo "removing zsh symlink"
-sleep 1 
-
-echo "creating symlinks to your configs.."
-ln -sfnvb ~/.dotfiles/.config/* ~/.config/ > logs.txt
-ln -sfnvb ~/.dotfiles/.config/.zshrc* ~/.zshrc >> logs.txt
-sleep 1 
-
-echo "done."
