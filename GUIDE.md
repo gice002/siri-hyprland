@@ -1,4 +1,4 @@
-## Keymap Guide
+# Keymap Guide
 These are keymaps for each config
 
 ## Hyprland
@@ -47,7 +47,7 @@ prefix + % = rename session
 
 ## neovim
 
-# Default
+### Default
 ```
 leader + p + v = :Ex
 shift + j = page down
@@ -66,7 +66,7 @@ ctrl + k = move selected up 1 line
 leader + s = change the word you are in the whole file
 ```
 
-# Autocomplete
+### Autocomplete
 when the autocomplete pops up
 
 ```
@@ -76,13 +76,13 @@ enter = comfirm the autocomplete
 esc = cancel the autocomplete
 ```
 
-# Telescope
+### Telescope
 ```
 leader + f + f = Telescope find files
 leader + f + s = Telescope live grep
 ```
 
-# Harpoon
+### Harpoon
 ```
 leader + a = put the current file in harpoon
 ctrl + 1-4 = open file in harpoon

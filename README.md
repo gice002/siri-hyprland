@@ -15,15 +15,15 @@ Clone the repository into $HOME:
 ```bash
 git clone [https://github.com/gice002/siri-hyprland.git](https://github.com/gice002/siri-hyprland.git)
 cd ~/siri-hyprland/
-chmod +x install.sh
+chmod +x INSTALL.sh
 ```
 To install run:
 
 ```bash
-./install.sh
+./INSTALL.sh
 ```
 
-`install.sh` will backup your current config files to `$HOME/Backup-hyprland/backup-$date/`:
+`INSTALL.sh` will backup your current config files to `$HOME/Backup-hyprland/backup-$date/`:
 
 Then create symlinks directly to your `~/.config`:
 
