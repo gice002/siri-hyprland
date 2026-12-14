@@ -13,7 +13,7 @@ mv ~/.config/rofi/ "$backup" 2>/dev/null
 mv ~/.config/tmux/ "$backup" 2>/dev/null
 mv ~/.config/waybar/ "$backup" 2>/dev/null
 
-echo "Installing .siri-hyprland-hyprland"
+echo "Installing siri-hyprland-hyprland"
 
 echo "Creating symlinks to .config/"
 ln -sfnv ~/siri-hyprland/.config/hypr/ ~/.config/
