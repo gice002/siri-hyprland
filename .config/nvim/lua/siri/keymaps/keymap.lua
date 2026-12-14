@@ -1,8 +1,6 @@
 --maping spacebar as a command keys
 vim.g.mapleader = " "
 
---usign :Ex with leader + s
-vim.keymap.set("n","<leader>m,", vim.cmd.Ex)
 --usign :Ex with leader + p + v
 vim.keymap.set("n","<leader>pv", vim.cmd.Ex)
 
