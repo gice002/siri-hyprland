@@ -17,6 +17,11 @@ git clone [https://github.com/gice002/siri-hyprland.git](https://github.com/gice
 cd ~/siri-hyprland/
 chmod +x install.sh
 ```
+To install run:
+
+```bash
+./install.sh
+```
 
 `install.sh` will backup your current config files to `$HOME/Backup-hyprland/backup-$date/`:
 
@@ -40,8 +45,3 @@ ln -sfnv ~/siri-hyprland/.config/tmux/ ~/.config/
 ln -sfnv ~/siri-hyprland/.config/waybar/ ~/.config/
 ```
 
-To install run:
-
-```bash
-./install.sh
-```
