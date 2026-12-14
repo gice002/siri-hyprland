@@ -1,6 +1,6 @@
 #!/bin/bash
 
-backup="$HOME/Backup-hyprland-$(date +%Y%m%d_%H%M%S)"
+backup="$HOME/Backup-hyprland/backup-$(date +%Y%m%d_%H%M%S)/"
 
 echo "Creating backup directory in home directory..."
 mkdir -p "$backup" 2>/dev/null
