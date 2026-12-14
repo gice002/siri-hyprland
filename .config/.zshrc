@@ -46,7 +46,7 @@ export FLYCTL_INSTALL="/home/notsiri/.fly"
 export PATH="$FLYCTL_INSTALL/bin:$PATH"
 
 # alias
-for file in $HOME/.siri/.config/alias/*.zsh(N); do
+for file in $HOME/siri-hyprland/.config/alias/*.zsh(N); do
   source "$file"
 done
 

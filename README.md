@@ -25,23 +25,10 @@ To install run:
 
 `install.sh` will backup your current config files to `$HOME/Backup-hyprland/backup-$date/`:
 
-```bash
-mv ~/.config/hypr/ "$backup" 2>/dev/null
-mv ~/.config/kitty/ "$backup" 2>/dev/null
-mv ~/.config/nvim/ "$backup" 2>/dev/null
-mv ~/.config/rofi/ "$backup" 2>/dev/null
-mv ~/.config/tmux/ "$backup" 2>/dev/null
-mv ~/.config/waybar/ "$backup" 2>/dev/null
-```
-
 Then create symlinks directly to your `~/.config`:
 
-```bash
-ln -sfnv ~/siri-hyprland/.config/hypr/ ~/.config/
-ln -sfnv ~/siri-hyprland/.config/kitty/ ~/.config/
-ln -sfnv ~/siri-hyprland/.config/nvim/ ~/.config/
-ln -sfnv ~/siri-hyprland/.config/rofi/ ~/.config/
-ln -sfnv ~/siri-hyprland/.config/tmux/ ~/.config/
-ln -sfnv ~/siri-hyprland/.config/waybar/ ~/.config/
-```
-
+## Except
+- zshrc
+- alias
+will not be applied because it's a custom zsh for me.
+(This repo is also my backup that's why they're included)

@@ -1,4 +1,4 @@
-#!/bin/bash
+#l!/bin/bash
 
 backup="$HOME/Backup-hyprland/backup-$(date +%Y%m%d_%H%M%S)/"
 
