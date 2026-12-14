@@ -1,6 +1,8 @@
 --maping spacebar as a command keys
 vim.g.mapleader = " "
 
+--usign :Ex with leader + s
+vim.keymap.set("n","<leader>m,", vim.cmd.Ex)
 --usign :Ex with leader + p + v
 vim.keymap.set("n","<leader>pv", vim.cmd.Ex)
 
@@ -26,3 +28,7 @@ vim.keymap.set("n", "N", "Nzzzv")
 
 --changing all the word in the file (using %s/test/test/g)
 vim.keymap.set("n", "<leader>s", [[:%s/\<<C-r><C-w>\>/<C-r><C-w>/gI<Left><Left><Left>]])
+
+--:split and :vsplit with leader v (vertical) and leader x (horizon)
+--vim.keymap.set("n", "<leader>v", vim.cmd.vsplit)
+--vim.keymap.set("n", "<leader>x", vim.cmd.split)

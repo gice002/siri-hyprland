@@ -4,6 +4,23 @@ HISTSIZE=1000
 SAVEHIST=1000
 setopt autocd
 bindkey -v
+export KEYTIMEOUT=1
+
+function zle-keymap-select {
+  if [[ ${KEYMAP} == vicmd ]] || [[ $1 = 'block' ]]; then
+    echo -ne '\e[1 q'
+  elif [[ ${KEYMAP} == main ]] || [[ ${KEYMAP} == viins ]] || [[ ${KEYMAP} = '' ]] || [[ $1 = 'beam' ]]; then
+    echo -ne '\e[5 q'
+  fi
+}
+zle -N zle-keymap-select
+zle-line-init() { echo -ne "\e[5 q"; }
+zle -N zle-line-init
+
+bindkey '^R' history-incremental-search-backward
+bindkey '^?' backward-delete-char
+bindkey '^H' backward-delete-char
+
 # End of lines configured by zsh-newuser-install
 
 
