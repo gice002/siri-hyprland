@@ -30,5 +30,6 @@ Then create symlinks directly to your `~/.config`:
 ## Except
 - zshrc
 - alias
+
 will not be applied because it's a custom zsh for me.
 (This repo is also my backup that's why they're included)
