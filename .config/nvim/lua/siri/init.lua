@@ -6,6 +6,14 @@ vim.cmd.colorscheme("oldworld")
 
 -- Keymaps
 require("siri.keymaps.keymap")
+require("siri.keymaps.keymap-telescope")
 require("siri.keymaps.keymap-harpoon")
-require("siri.keymaps.keymap-fuzzy")
 require("siri.keymaps.split-navigation")
+
+--Filetype
+vim.filetype.add({
+  extension = {
+    luau = "luau",
+  },
+})
+

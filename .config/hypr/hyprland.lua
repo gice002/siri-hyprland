@@ -1,4 +1,4 @@
------------------
+-----------------hyp
 ---- MONITORS ----
 ------------------
 
@@ -19,6 +19,7 @@ hl.monitor({
 local terminal    = "kitty"
 local fileManager = "hyprfm"
 local menu = "tofi-drun --drun-launch=true"
+local browser = "brave"
 
 
 -------------------
@@ -32,7 +33,8 @@ local menu = "tofi-drun --drun-launch=true"
 --
 hl.on("hyprland.start", function () 
     hl.exec_cmd("waybar & hyprpaper")
-    hl.exec_cmd("firefox")
+    hl.exec_cmd("brave", { workspace = "1 silent"})
+    hl.exec_cmd("obsidian", { workspace = "special:magic silent"})
     hl.exec_cmd("wl-paste --type text --watch cliphist store")
     hl.exec_cmd("wl-paste --type image --watch cliphist store")
 end)
@@ -116,6 +118,7 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                         size      = 2,
                         passes    = 4,
                         vibrancy  = 1,
+                        special   = true,
                     },
                 },
 
@@ -239,9 +242,9 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                                 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
                                 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("rofi -show window -show-icons"))
                                 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -show drun -show-icons"))
-                                hl.bind(mainMod .. " + B", hl.dsp.exec_cmd("firefox"))
+                                hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
                                 hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("pkill waybar; waybar; pkill hyprpaper; hyprpaper"))
-                                --hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
+                                hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
                                 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
                                 --hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
                                 hl.bind(mainMod .. " + O", hl.dsp.layout("togglesplit"))    -- dwindle only
@@ -288,8 +291,8 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                                 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "d" }))
 
                                 -- Laptop multimedia keys for volume and LCD brightness
-                                --hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 1%+"), { locked = true, repeating = true })
-                                --hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"),      { locked = true, repeating = true })
+                               --hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 1%+"), { locked = true, repeating = true })
+                               --hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"),      { locked = true, repeating = true })
                                 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
                                 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
                                 hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 3%+"),                  { locked = true, repeating = true })
@@ -297,10 +300,10 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
 
 
                                 -- Open clipboard history in Rofi (Super + V)
-                                hl.bind(mainMod .. " + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 | cliphist decode | wl-copy"))
+                                --hl.bind("CTRL + SHIFT + V", hl.dsp.exec_cmd("cliphist list | rofi -dmenu -display-columns 2 | cliphist decode | wl-copy"))
 
                                 -- Optional: Delete a specific entry from history (Super + Shift + V)
-                                hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist wipe"))
+                                --hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd("cliphist wipe"))
 
                                 -- Requires playerctl
                                 --hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
@@ -342,27 +345,15 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                                     no_focus = true,
                                 })
 
-                                -- Layer rules also return a handle.
-                                -- local overlayLayerRule = hl.layer_rule({
-                                    --     name  = "no-anim-overlay",
-                                    --     match = { namespace = "^my-overlay$" },
-                                    --     no_anim = true,
-                                    -- })
-                                    -- overlayLayerRule:set_enabled(falser
+                                hl.workspace_rule({
+                                    workspace = "special:magic",
+                                    gaps_out = 80,
+                                    persistent = true,
 
-                                    -- Hyprland-run windowrule
-                                    hl.window_rule({
-                                        name  = "bove-hyprland-run",
-                                        match = { class = "hyprland-bun" },
+                                })
 
-                                        move  = "20 monitor_h-120",
-                                        float = true,
-                                    })
-
-
-                                    hl.config({
-                                        xwayland = {
-                                            force_zero_scaling = true,
-                                            use_nearest_neighbor = true,
-                                        }
-                                    })
+                                hl.window_rule({
+                                    match = { workspace = "special:magic" },
+                                    rounding       = 10,
+                                    rounding_power = 2,
+                                })

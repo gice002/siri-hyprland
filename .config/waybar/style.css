@@ -130,7 +130,7 @@ window#waybar {
 }
 
 #custom-Iden {
-    background-image: url('/home/notsiri/Pictures/Stickers/AyDen.png');
+    background-image: url('/home/notsiri/Desktop/Album/Pictures/Stickers/AyDen.png');
     background-size: contain;
     background-repeat: no-repeat;
     min-width: 32px ;
@@ -139,7 +139,7 @@ window#waybar {
     margin-right: 6px;
 }
 #custom-JaoJiew {
-    background-image: url('/home/notsiri/Pictures/Stickers/JaoJiew_compress.png');
+    background-image: url('/home/notsiri/Desktop/Album/Pictures/Stickers/JaoJiew_compress.png');
     background-size: contain;
     background-repeat: no-repeat;
     min-width: 32px ;

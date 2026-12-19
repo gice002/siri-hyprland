@@ -71,4 +71,14 @@ precmd() {
 # Dracula hex palette:
 # Background: #282a36 | Cyan: #8be9fd | Purple: #bd93f9 | Pink: #ff79c6 | Red: #ff5555
 setopt PROMPT_SUBST
-PROMPT='%F{#8be9fd}%~%f${vcs_info_msg_0_} %(?.%F{#bd93f9}.%F{#ff5555})❯%f '
+PROMPT='%F{#8be9fd}%~%f${vcs_info_msg_0_} %(?.%F{#bd93f9}.%F{#ff5555})
+❯%f '
+
+bindkey -M viins -s '^f' 'tmux-sessionizer\n'
+bindkey -M vicmd -s '^f' 'tmux-sessionizer\n'
+
+source /usr/share/fzf/key-bindings.zsh
+source /usr/share/fzf/completion.zsh
+
+export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --bind 'ctrl-j:down,ctrl-k:up'"
+export FZF_CTRL_T_COMMAND='fd --type f --follow .'
