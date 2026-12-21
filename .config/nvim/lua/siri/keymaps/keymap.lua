@@ -5,12 +5,15 @@ vim.g.mapleader = " "
 vim.keymap.set("n","<leader>pv", vim.cmd.Ex)
 
 --moving page-up page-down with J,K
-vim.keymap.set("n", "<S-j>", "<C-d>zz")
-vim.keymap.set("n", "<S-k>", "<C-u>zz")
+vim.keymap.set("n", "<C-d>", "<C-d>zz")
+vim.keymap.set("n", "<C-u>", "<C-u>zz")
 
 --yank to system clipboard
 vim.keymap.set({ "n", "v" }, "<leader>y", [["+y]])
 vim.keymap.set("n", "<leader>Y", [["+Y]])
+
+--pasting without losing clipboard
+vim.keymap.set("x", "<leader>p", [["_dP]])
 
 --moving visualed line with J,K
 vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")

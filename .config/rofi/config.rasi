@@ -70,7 +70,7 @@ configuration {
 /*	display-window: ;*/
 /*	display-run: ;*/
 /*	display-ssh: ;*/
-/*	display-drun: ;*/
+	display-drun: " :";
 /*	display-combi: ;*/
 /*	display-keys: ;*/
 /*	display-filebrowser: ;*/
@@ -170,4 +170,4 @@ configuration {
 }
 
 
-@theme "/home/notsiri/.local/share/rofi/themes/rounded-gray-dark.rasi"
+@theme "/home/notsiri/.local/share/rofi/themes/squared-material-red.rasi"

@@ -82,3 +82,4 @@ source /usr/share/fzf/completion.zsh
 
 export FZF_DEFAULT_OPTS="--height 40% --layout=reverse --border --bind 'ctrl-j:down,ctrl-k:up'"
 export FZF_CTRL_T_COMMAND='fd --type f --follow .'
+
