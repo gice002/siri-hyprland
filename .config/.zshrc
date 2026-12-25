@@ -3,7 +3,6 @@ HISTFILE=~/.histfile
 HISTSIZE=1000
 SAVEHIST=1000
 setopt autocd
-bindkey -v
 export KEYTIMEOUT=1
 
 function zle-keymap-select {
@@ -68,11 +67,8 @@ precmd() {
   vcs_info
 }
 
-# Dracula hex palette:
-# Background: #282a36 | Cyan: #8be9fd | Purple: #bd93f9 | Pink: #ff79c6 | Red: #ff5555
 setopt PROMPT_SUBST
-PROMPT='%F{#8be9fd}%~%f${vcs_info_msg_0_} %(?.%F{#bd93f9}.%F{#ff5555})
-❯%f '
+PROMPT='%B%F{81}${${PWD#$HOME/}/#$HOME/}%f%F{214}${vcs_info_msg_0_}%f%(?.%F{118}.%F{196})$%f%b '
 
 bindkey -M viins -s '^f' 'tmux-sessionizer\n'
 bindkey -M vicmd -s '^f' 'tmux-sessionizer\n'

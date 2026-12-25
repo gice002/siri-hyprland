@@ -1,0 +1,1 @@
+PROMPT='%B%F{81}${${PWD#$HOME/}/#$HOME/}%f%F{214}${vcs_info_msg_0_}%f%(?.%F{118}.%F{196})$%f%b '

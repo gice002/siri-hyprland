@@ -1,6 +1,6 @@
 {
     "layer": "bottom",
-    "position": "top",
+    "position": "bottom",
     "exclusive": false,
     "passthrough": false,
     "height": 0,
@@ -10,7 +10,6 @@
         "disk",
         "cpu",
         "memory"
-        /*"backlight",*/
     ],
 
     "modules-center": [
@@ -21,8 +20,8 @@
 
     "modules-right": [
         "power-profiles-daemon",
-        "network#name",
         "battery",
+        "network#name",
         "hyprland/language",
         "pulseaudio",
         "tray"
@@ -100,7 +99,7 @@
     "disk": {
       "interval": 30,
       "paths": ["/home"],
-      "format": "{path} {free} free {percentage_used}%"
+      "format": "{free} {percentage_used}%"
     }
 
 }

@@ -1,4 +1,5 @@
 vim.opt.guicursor = ""
+vim.opt.mouse = ""
 
 vim.opt.cursorline = true
 vim.opt.nu = true

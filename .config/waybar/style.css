@@ -5,10 +5,16 @@
   margin-right: 3px;
 }
 
-window#waybar {
-  background-color: transparent;
-  color: #ffffff;
+window#waybar { background-color: transparent; color: #ffffff; }
+
+.modules-left {
+    margin-left: 350px;
 }
+
+.modules-right {
+    margin-right: 350px;
+}
+
 
 #cpu,
 #backlight,
@@ -21,28 +27,35 @@ window#waybar {
 #language,
 #workspaces,
 #tray {
-  margin: -4px 0px 8px 8px;
-  }
-
-#clock {
-  /*background: linear-gradient(to bottom, #1a1a1a 70%, #333333 100%);
+  background: linear-gradient(to bottom, #1a1a1a 70%, #333333 100%);
   margin: 0px 0px 4px 4px;
   padding: 0 10px;
   border-radius: 50px;
-  border-top-left-radius: 0px;
-  border-top-right-radius: 0px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
   border-bottom-left-radius: 12px;
-  border-bottom-right-radius: 12px; */
+  border-bottom-right-radius: 12px; 
+  }
+
+#clock {
+  background: linear-gradient(to bottom, #1a1a1a 70%, #333333 100%);
+  margin: 0px 0px 4px 4px;
+  padding: 0 10px;
+  border-radius: 50px;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  border-bottom-left-radius: 12px;
+  border-bottom-right-radius: 12px; 
 }
 
 #workspaces {
+  background: linear-gradient(to bottom, #1a1a1a 70%, #333333 100%);
   background-color: #1a1a1a;
   min-width: 120px;
 }
 
 #workspaces button {
   color: #ffffff;
-  background: transparent;
   border: none;
   border-radius: 50px;
   transition: all 0.2s ease;
@@ -130,21 +143,21 @@ window#waybar {
 }
 
 #custom-Iden {
-    background-image: url('/home/notsiri/Desktop/Album/Pictures/Stickers/AyDen.png');
+    background-image: url('/home/notsiri/media/stickers/AyDen.png');
     background-size: contain;
     background-repeat: no-repeat;
     min-width: 32px ;
     min-height: 32px;
     margin-left: 6px;
-    margin-right: 6px;
+    margin-right: -9px;
 }
 #custom-JaoJiew {
-    background-image: url('/home/notsiri/Desktop/Album/Pictures/Stickers/JaoJiew_compress.png');
+    background-image: url('/home/notsiri/media/stickers/JaoJiew_compress.png');
     background-size: contain;
     background-repeat: no-repeat;
     min-width: 32px ;
     min-height: 32px;
-    margin-left: 6px;
+    margin-left: -4px;
     margin-right: 6px;
     font-size: 20px;
 }

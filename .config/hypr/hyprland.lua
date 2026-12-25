@@ -201,8 +201,8 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                                 kb_model   = "",
                                 kb_options = "grp:toggle,caps:escape",
                                 kb_rules   = "",
-                                repeat_rate = 50,
-                                repeat_delay = 180,
+                                repeat_rate = 40,
+                                repeat_delay = 280,
 
 
                                 follow_mouse = 1,
@@ -239,11 +239,11 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                                 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
                                 local closeWindowBind = hl.bind(mainMod .. " + BACKSPACE", hl.dsp.window.close())  -- closeWindowBind:set_enabled(false)
                                 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+                                hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("~/siri-hyprland/.config/script/toggleLayer.sh; pkill hyprpaper; hyprpaper"))
                                 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
                                 hl.bind(mainMod .. " + F", hl.dsp.exec_cmd("rofi -show window -show-icons"))
                                 hl.bind(mainMod .. " + D", hl.dsp.exec_cmd("rofi -show drun -show-icons"))
                                 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(browser))
-                                hl.bind(mainMod .. " + W", hl.dsp.exec_cmd("pkill waybar; waybar; pkill hyprpaper; hyprpaper"))
                                 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))
                                 hl.bind(mainMod .. " + R", hl.dsp.exec_cmd(menu))
                                 --hl.bind(mainMod .. " + P", hl.dsp.window.pseudo())
@@ -291,8 +291,8 @@ hl.env("XCURSOR_THEME","ArcMidnight-cursors")
                                 hl.bind(mainMod .. " + SHIFT + J", hl.dsp.window.move({ direction = "d" }))
 
                                 -- Laptop multimedia keys for volume and LCD brightness
-                               --hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 1%+"), { locked = true, repeating = true })
-                               --hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"),      { locked = true, repeating = true })
+                                hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 1%+"), { locked = true, repeating = true })
+                                hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 1%-"),      { locked = true, repeating = true })
                                 hl.bind("XF86AudioMute",        hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
                                 hl.bind("XF86AudioMicMute",     hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
                                 hl.bind("XF86MonBrightnessUp",  hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 3%+"),                  { locked = true, repeating = true })
